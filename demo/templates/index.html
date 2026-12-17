@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" rel="stylesheet">
+    <title>Fake news - Detect</title>
+
+</head>
+
+
+<div class='top'>
+    Fake news - Detect <i class="fas fa-robot"></i>
+</div>
+
+<div class="content">
+    </br>
+    <b>Fake news - detect: </b> Ce projet a proposé d'analyser les données par l'apprentissage automatique et de fournir une sortie
+    binaire (Vrai ou Faux). 
+</br></br>
+
+    <b>Comment l'utiliser : </b> Il suffit de mettre le texte des nouvelles dans le champ ci-dessous et de le vérifier..</br></br>
+
+</div>
+
+<div class="content">
+    <form action="/" method="POST">
+
+        <textarea name="text" maxlength="100000" placeholder="Text news here" required="required"></textarea>
+
+        <input type="submit" class="button" value="Verify">
+
+    </form>
+</div>
+
+
+</br></br>
+<div class="result">
+
+
+   
+
+    {% if data == 0 %}
+    <i class="fa fa-robot">: Les nouvelles sont  <strong>vraies!</strong></i>
+
+    {% elif data == 1 %}
+    
+    <i class="fa fa-robot">: </i> Les nouvelles sont <strong>fausse!</strong> chercher une autre source.
+    {% endif %}
+
+</div>

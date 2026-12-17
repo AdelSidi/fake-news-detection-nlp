@@ -1,0 +1,10 @@
+# Versions d'origine du projet (Python 3.6 à 3.8)
+Flask==1.1.1
+Jinja2==2.11.1
+MarkupSafe==1.1.1
+Werkzeug==1.0.0
+itsdangerous==1.1.0
+click==7.0
+numpy==1.18.1
+scipy==1.4.1
+scikit-learn==0.22.1
