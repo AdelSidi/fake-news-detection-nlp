@@ -1,34 +1,34 @@
-# Détection de fausses nouvelles (NLP)
+# Fake news detection (NLP)
 
-Classification d'articles de presse en anglais, vrais ou faux, par traitement du langage naturel, avec une petite application web de démonstration.
+Classification of English news articles as real or fake using natural language processing, with a small demo web application.
 
-Projet de master réalisé en binôme par Adel Sidi M'Hamed et Mohamed Abderrahmane Ebnou (Faculté des Sciences de Bizerte, Université de Carthage, 2021/2022).
+Master's project by Adel Sidi M'Hamed and Mohamed Abderrahmane Ebnou (Faculty of Sciences of Bizerte, University of Carthage, 2021/2022).
 
-![Interface de la démo](docs/demo.jpg)
+![Demo interface](docs/demo.jpg)
 
-## Méthode
+## Method
 
-1. **Données** : jeu de la compétition Kaggle « Fake News », 20 800 articles (10 413 faux, 10 387 vrais). La page de la compétition n'est plus en ligne ; le rapport cite aussi [cette page Kaggle](https://www.kaggle.com/shahidkhan1/fake-news-detection-using-lstm-90-accuracy/data).
-2. **Nettoyage** : ponctuation, mots vides, racinisation (Porter).
-3. **Vectorisation** : TF-IDF.
-4. **Comparaison** de six modèles : test sur 20 % des données, puis validation croisée à 10 plis.
+1. **Data**: dataset from the Kaggle "Fake News" competition, 20,800 articles (10,413 fake, 10,387 real). The competition page is no longer online; the report also cites [this Kaggle page](https://www.kaggle.com/shahidkhan1/fake-news-detection-using-lstm-90-accuracy/data).
+2. **Cleaning**: punctuation, stop words, stemming (Porter).
+3. **Vectorization**: TF-IDF.
+4. **Comparison** of six models: test on 20% of the data, then 10-fold cross-validation.
 
-## Résultats (exactitude)
+## Results (accuracy)
 
-| Modèle | Test (20 %) | Validation croisée |
+| Model | Test (20%) | Cross-validation |
 |---|---|---|
-| **SVM** | **97,3 %** | **97,0 %** |
-| AdaBoost | 96,7 % | 96,7 % |
-| Régression logistique | 96,4 % | 96,1 % |
-| Arbre de décision | 95,6 % | 96,1 % |
-| Random Forest | 93,0 % | 93,2 % |
-| KNN | 85,6 % | 85,7 % |
+| **SVM** | **97.3%** | **97.0%** |
+| AdaBoost | 96.7% | 96.7% |
+| Logistic regression | 96.4% | 96.1% |
+| Decision tree | 95.6% | 96.1% |
+| Random forest | 93.0% | 93.2% |
+| KNN | 85.6% | 85.7% |
 
-Le SVM obtient le meilleur score. La démo utilise la régression logistique.
+SVM achieves the best score. The demo uses logistic regression.
 
-## Lancer la démo
+## Run the demo
 
-Versions d'origine du projet : Python 3.6 à 3.8.
+Original project versions: Python 3.6 to 3.8.
 
 ```bash
 cd demo
@@ -36,18 +36,18 @@ pip install -r requirements.txt
 python index.py
 ```
 
-Ouvrir ensuite http://127.0.0.1:5000 et coller le texte d'un article en anglais.
+Then open http://127.0.0.1:5000 and paste the text of an English article.
 
-Pour relancer le notebook, installer `requirements-notebook.txt` et placer le fichier `train.csv` du jeu de données dans un dossier `fake-news/`.
+To rerun the notebook, install `requirements-notebook.txt` and place the dataset's `train.csv` file in a `fake-news/` folder.
 
-## Contenu
+## Contents
 
-- `Fake_News_Detection.ipynb` : préparation des données, entraînement et comparaison
-- `demo/` : application Flask, modèle et vectoriseur entraînés
-- `docs/` : rapport et présentation
+- `Fake_News_Detection.ipynb`: data preparation, training and comparison
+- `demo/`: Flask application, trained model and vectorizer
+- `docs/`: report and presentation (in French)
 
-## Limites
+## Limitations
 
-- Le nom de l'auteur fait partie du texte d'entraînement : le modèle peut reconnaître des auteurs plutôt que le style d'un faux article.
-- La démo n'applique pas au texte saisi le nettoyage utilisé à l'entraînement.
-- Le modèle ne connaît que des articles en anglais de ce jeu de données.
+- The author's name is part of the training text: the model may recognize authors rather than the style of a fake article.
+- The demo does not apply the training-time text cleaning to the input text.
+- The model only knows English articles from this dataset.
